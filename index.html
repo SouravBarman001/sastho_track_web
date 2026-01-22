@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>স্বাস্থ্য ট্র্যাক — ওষুধ রিমাইন্ডার অ্যাপ (বেটা)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5fbff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0ea5a4;
+      --accent-deep: #0f766e;
+      --accent-soft: #d9f7f5;
+      --card: #ffffff;
+      --shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f0fbff 0%, #fdfdff 60%, #f8fafc 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(245, 251, 255, 0.88);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+    }
+
+    .hero {
+      padding: 70px 0 50px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 18px 30px -18px rgba(15, 23, 42, 0.6);
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      color: var(--ink);
+    }
+
+    .sub-note {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #64748b;
+    }
+    .version-badge {
+      background: var(--accent-soft);
+      border-color: #bff0eb;
+      color: var(--accent-deep);
+    }
+
+    .hero-shot {
+      max-width: 320px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 4vw, 40px);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 680px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      padding: 22px;
+      border-radius: 20px;
+      box-shadow: 0 16px 30px -22px rgba(15, 23, 42, 0.25);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .feature-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .shot {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 18px 36px -24px rgba(15, 23, 42, 0.25);
+      max-width: 260px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .shot img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .shot .caption {
+      padding: 14px 16px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #f8fafc;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #0ea5a4 0%, #0f766e 100%);
+      border-radius: 28px;
+      padding: 40px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(26px, 4vw, 38px);
+    }
+
+    .cta p {
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .cta .btn {
+      background: #fff;
+      color: #0f172a;
+    }
+
+    .footer {
+      padding: 40px 0 30px;
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(90px);
+      opacity: 0.45;
+      z-index: -1;
+    }
+
+    .blob.one {
+      width: 280px;
+      height: 280px;
+      background: #99f6e4;
+      top: -80px;
+      right: -60px;
+    }
+
+    .blob.two {
+      width: 320px;
+      height: 320px;
+      background: #bae6fd;
+      bottom: -120px;
+      left: -80px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .cta {
+        padding: 28px;
+      }
+
+      .shot img {
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <img src="app_icon/playstore-icon.png" alt="স্বাস্থ্য ট্র্যাক আইকন" />
+        <span>স্বাস্থ্য ট্র্যাক</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">ফিচার</a>
+        <a href="#screens">স্ক্রিনশট</a>
+        <a href="#download">ডাউনলোড</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">বেটা রিলিজ — ব্যবহার করে মতামত দিন</span>
+        <h1>সঠিক সময়ের <span>ঔষধ রিমাইন্ডার</span> এখন আপনার হাতে</h1>
+        <p>
+          স্বাস্থ্য ট্র্যাক আপনার নিয়মিত ঔষধ গ্রহণকে করে তোলে সহজ ও নির্ভরযোগ্য। প্রতিদিনের শিডিউল,
+          কাস্টম সময়, ক্যালেন্ডার ভিউ এবং অফলাইন প্রাইভেসির সাথে আপনার নিজের রুটিন তৈরি করুন।
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="apk/Sastho Track.apk" download>
+            APK ডাউনলোড করুন
+          </a>
+          <a class="btn secondary" href="#features">আরও জানুন</a>
+        </div>
+        <!-- <div class="btn secondary version-badge">Version — 1.0.0-beta+1</div> -->
+      </div>
+
+      <div class="hero-shot">
+        <img src="screenshots/home_screen.png" alt="হোম স্ক্রিনশট" />
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="section-title">শক্তিশালী ফিচার, একদম আপনার প্রয়োজনমতো</h2>
+      <p class="section-subtitle">
+        স্বাস্থ্য ট্র্যাক বিশেষভাবে তৈরি করা হয়েছে বাংলাদেশের ব্যবহারকারীদের জন্য। বাংলা ভাষায় স্পষ্ট নির্দেশনা,
+        স্বয়ংক্রিয় রিমাইন্ডার এবং আপনার তথ্য সম্পূর্ণভাবে আপনার ডিভাইসেই থাকে।
+      </p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-pill">স্মার্ট রিমাইন্ডার</span>
+          <h3>সময়মতো নোটিফিকেশন</h3>
+          <p>প্রতিটি ডোজের জন্য নির্ভরযোগ্য অ্যালার্ম ও নোটিফিকেশন। ভুলে যাওয়ার সুযোগ নেই।</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-pill">চোখের ড্রপ শিডিউল</span>
+          <h3>একাধিক সময় সেট করুন</h3>
+          <p>দিনে ১-৪ বার ড্রপ নেওয়ার সময় সহজে নির্ধারণ করুন ও আলাদা আলাদা সময় সংরক্ষণ করুন।</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-pill">সাপ্তাহিক পরিকল্পনা</span>
+          <h3>দিন বাছাই করে শিডিউল</h3>
+          <p>নির্দিষ্ট দিন নির্বাচন করে পুনরাবৃত্ত ডোজ প্ল্যান করুন।</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-pill">ক্যালেন্ডার ভিউ</span>
+          <h3>দিনভিত্তিক ট্র্যাকিং</h3>
+          <p>কোন দিন কোন ঔষধ আছে—সব এক নজরে দেখুন।</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-pill">বাংলা ভাষা</span>
+          <h3>পুরো অ্যাপ বাংলা</h3>
+          <p>সহজ বাংলা ইন্টারফেস এবং লোকালাইজড তথ্য—সবকিছু আপনার ভাষায়।</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-pill">প্রাইভেসি ফার্স্ট</span>
+          <h3>ডেটা থাকে ডিভাইসে</h3>
+          <p>কোনো অনলাইন ট্র্যাকিং নেই, আপনার ডেটা সম্পূর্ণ লোকাল।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" class="section">
+    <div class="container">
+      <h2 class="section-title">স্ক্রিনশট গ্যালারি</h2>
+      <p class="section-subtitle">
+        স্বাস্থ্য ট্র্যাকের ইন্টারফেসকে তৈরি করা হয়েছে পরিষ্কার ও সুন্দরভাবে, যেন ব্যবহার করা সহজ হয়।
+      </p>
+      <div class="screenshots">
+        <div class="shot">
+          <img src="screenshots/home_screen.png" alt="হোম স্ক্রিন" />
+          <div class="caption">হোম স্ক্রিন</div>
+        </div>
+        <div class="shot">
+          <img src="screenshots/add_medicine.png" alt="ঔষধ যোগ করুন" />
+          <div class="caption">ঔষধ যোগ করুন</div>
+        </div>
+        <div class="shot">
+          <img src="screenshots/calender.png" alt="ক্যালেন্ডার ভিউ" />
+          <div class="caption">ক্যালেন্ডার ভিউ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="section">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>বেটা ভার্সন ডাউনলোড করুন</h2>
+          <p>
+            অ্যাপটি এখন বেটা পর্যায়ে আছে। নিচের লিঙ্ক থেকে APK ফাইল ডাউনলোড করুন এবং আপনার Android ডিভাইসে ইনস্টল করুন।
+          </p>
+        </div>
+        <div>
+          <a class="btn" href="apk/Sastho Track.apk" download>
+            APK ডাউনলোড করুন
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © ২০২5 স্বাস্থ্য ট্র্যাক — আপনার সুস্থতার নির্ভরযোগ্য সঙ্গী
+  </footer>
+</body>
+</html>
