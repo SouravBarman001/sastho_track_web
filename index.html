@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>স্বাস্থ্য ট্র্যাক — ওষুধ রিমাইন্ডার অ্যাপ (বেটা)</title>
+  <meta name="description" content="স্বাস্থ্য ট্র্যাক: ওষুধ রিমাইন্ডার, অ্যাডহেরেন্স রিপোর্ট, প্রেসক্রিপশন স্ক্যানার ও PDF অর্গানাইজার, এবং অন-ডিভাইস AI হেলথ স্ক্যান। সব ডেটা আপনার ডিভাইসেই থাকে।" />
+  <title>স্বাস্থ্য ট্র্যাক — ওষুধ রিমাইন্ডার ও হেলথ কম্প্যানিয়ন</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -82,6 +83,8 @@
     .nav-links {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 20px;
       font-weight: 500;
       color: var(--muted);
@@ -174,16 +177,6 @@
       color: var(--ink);
     }
 
-    .sub-note {
-      margin-top: 12px;
-      font-size: 14px;
-      color: #64748b;
-    }
-    .version-badge {
-      background: var(--accent-soft);
-      border-color: #bff0eb;
-      color: var(--accent-deep);
-    }
 
     .hero-shot {
       max-width: 320px;
@@ -194,12 +187,6 @@
       background: #fff;
       border: 1px solid #e2e8f0;
       box-shadow: var(--shadow);
-    }
-
-    .hero-shot img {
-      width: 100%;
-      height: auto;
-      display: block;
     }
 
     .section {
@@ -216,7 +203,7 @@
       margin-bottom: 32px;
       font-size: 16px;
       line-height: 1.6;
-      max-width: 680px;
+      max-width: 760px;
     }
 
     .feature-grid {
@@ -225,25 +212,24 @@
       gap: 20px;
     }
 
-    .feature-card {
+    .feature-card,
+    .policy-card {
       background: var(--card);
       padding: 22px;
       border-radius: 20px;
       box-shadow: 0 16px 30px -22px rgba(15, 23, 42, 0.25);
       border: 1px solid #e2e8f0;
-      transition: transform 0.2s ease;
     }
 
-    .feature-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .feature-card h3 {
+    .feature-card h3,
+    .policy-card h3 {
       font-size: 18px;
       margin-bottom: 8px;
     }
 
-    .feature-card p {
+    .feature-card p,
+    .policy-card p,
+    .policy-card li {
       color: var(--muted);
       line-height: 1.6;
       font-size: 14px;
@@ -279,12 +265,6 @@
       margin: 0 auto;
     }
 
-    .shot img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-    }
-
     .shot .caption {
       padding: 14px 16px;
       font-weight: 600;
@@ -317,11 +297,38 @@
       color: #0f172a;
     }
 
+    .policy-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .policy-card ul {
+      padding-left: 20px;
+    }
+
+    .policy-card li + li,
+    .policy-card p + p {
+      margin-top: 10px;
+    }
+
     .footer {
       padding: 40px 0 30px;
       text-align: center;
       color: #64748b;
       font-size: 14px;
+    }
+
+    .footer-links {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--accent-deep);
+      font-weight: 500;
     }
 
     .blob {
@@ -349,16 +356,18 @@
     }
 
     @media (max-width: 640px) {
+      .nav-inner {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
       .nav-links {
-        display: none;
+        gap: 10px;
       }
 
       .cta {
         padding: 28px;
-      }
-
-      .shot img {
-        height: auto;
       }
     }
   </style>
@@ -377,6 +386,9 @@
         <a href="#features">ফিচার</a>
         <a href="#screens">স্ক্রিনশট</a>
         <a href="#download">ডাউনলোড</a>
+        <a href="#privacy-policy">প্রাইভেসি পলিসি</a>
+        <a href="#terms">টার্মস</a>
+        <a href="#contact">যোগাযোগ</a>
       </nav>
     </div>
   </header>
@@ -384,21 +396,17 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="hero-badge">বেটা রিলিজ — ব্যবহার করে মতামত দিন</span>
-        <h1>সঠিক সময়ের <span>ঔষধ রিমাইন্ডার</span> এখন আপনার হাতে</h1>
+        <span class="hero-badge">১০০% প্রাইভেট • অফলাইন • কোনো অ্যাকাউন্ট নয়</span>
+        <h1>ওষুধ, প্রেসক্রিপশন ও হেলথ ট্র্যাকিং—<span>এক অ্যাপেই</span></h1>
         <p>
-          স্বাস্থ্য ট্র্যাক আপনার নিয়মিত ঔষধ গ্রহণকে করে তোলে সহজ ও নির্ভরযোগ্য। প্রতিদিনের শিডিউল,
-          কাস্টম সময়, ক্যালেন্ডার ভিউ এবং অফলাইন প্রাইভেসির সাথে আপনার নিজের রুটিন তৈরি করুন।
+          স্বাস্থ্য ট্র্যাক আপনার দৈনিক ওষুধের রুটিন, প্রেসক্রিপশন এবং অন-ডিভাইস হেলথ স্ক্রিনিং সহজ রাখে।
+          স্মার্ট রিমাইন্ডার, অ্যাডহেরেন্স রিপোর্ট, ক্যালেন্ডার এবং AI হেলথ স্ক্যান—সবকিছুই আপনার ডিভাইসেই নিরাপদে থাকে।
         </p>
         <div class="cta-row">
-          <a class="btn primary" href="apk/Sastho Track.apk" download>
-            APK ডাউনলোড করুন
-          </a>
+          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.bornomalasoft.sasthotrack&amp;pli=1" target="_blank" rel="noopener">Google Play-তে ডাউনলোড</a>
           <a class="btn secondary" href="#features">আরও জানুন</a>
         </div>
-        <!-- <div class="btn secondary version-badge">Version — 1.0.0-beta+1</div> -->
       </div>
-
       <div class="hero-shot">
         <img src="screenshots/home_screen.png" alt="হোম স্ক্রিনশট" />
       </div>
@@ -407,41 +415,41 @@
 
   <section id="features" class="section">
     <div class="container">
-      <h2 class="section-title">শক্তিশালী ফিচার, একদম আপনার প্রয়োজনমতো</h2>
+      <h2 class="section-title">আপনার দৈনন্দিন স্বাস্থ্য রুটিনের জন্য সবকিছু</h2>
       <p class="section-subtitle">
-        স্বাস্থ্য ট্র্যাক বিশেষভাবে তৈরি করা হয়েছে বাংলাদেশের ব্যবহারকারীদের জন্য। বাংলা ভাষায় স্পষ্ট নির্দেশনা,
-        স্বয়ংক্রিয় রিমাইন্ডার এবং আপনার তথ্য সম্পূর্ণভাবে আপনার ডিভাইসেই থাকে।
+        ওষুধ রিমাইন্ডার থেকে প্রেসক্রিপশন সংরক্ষণ এবং অন-ডিভাইস AI হেলথ স্ক্যান—স্বাস্থ্য ট্র্যাক আপনাকে সংগঠিত রাখে,
+        আর আপনার সব তথ্য থাকে শুধু আপনার ডিভাইসে।
       </p>
       <div class="feature-grid">
         <div class="feature-card">
           <span class="feature-pill">স্মার্ট রিমাইন্ডার</span>
-          <h3>সময়মতো নোটিফিকেশন</h3>
-          <p>প্রতিটি ডোজের জন্য নির্ভরযোগ্য অ্যালার্ম ও নোটিফিকেশন। ভুলে যাওয়ার সুযোগ নেই।</p>
+          <h3>নমনীয় ওষুধ শিডিউল</h3>
+          <p>ট্যাবলেট, ক্যাপসুল, সিরাপ, আই ড্রপ বা স্যাশেটের জন্য কাস্টম ডোজ, খাবারের আগে/সময়ে/পরে টাইমিং, দৈনিক বা সাপ্তাহিক শিডিউল সেট করুন।</p>
         </div>
         <div class="feature-card">
-          <span class="feature-pill">চোখের ড্রপ শিডিউল</span>
-          <h3>একাধিক সময় সেট করুন</h3>
-          <p>দিনে ১-৪ বার ড্রপ নেওয়ার সময় সহজে নির্ধারণ করুন ও আলাদা আলাদা সময় সংরক্ষণ করুন।</p>
+          <span class="feature-pill">অ্যাডহেরেন্স রিপোর্ট</span>
+          <h3>আপনার অগ্রগতি দেখুন</h3>
+          <p>অ্যাডহেরেন্স রেট, ডেইলি স্ট্রিক, সম্পন্ন/বাকি/মিসড ডোজ এবং ৭ দিনের অ্যাক্টিভিটি চার্ট এক নজরে দেখুন।</p>
         </div>
         <div class="feature-card">
-          <span class="feature-pill">সাপ্তাহিক পরিকল্পনা</span>
-          <h3>দিন বাছাই করে শিডিউল</h3>
-          <p>নির্দিষ্ট দিন নির্বাচন করে পুনরাবৃত্ত ডোজ প্ল্যান করুন।</p>
+          <span class="feature-pill">মেডিসিন ক্যালেন্ডার</span>
+          <h3>তারিখ অনুযায়ী ট্র্যাকিং</h3>
+          <p>মাসিক ক্যালেন্ডারে নির্দিষ্ট দিনের ডোজ দেখুন, সম্পন্ন markieren করুন বা এন্ট্রি ম্যানেজ করুন।</p>
         </div>
         <div class="feature-card">
-          <span class="feature-pill">ক্যালেন্ডার ভিউ</span>
-          <h3>দিনভিত্তিক ট্র্যাকিং</h3>
-          <p>কোন দিন কোন ঔষধ আছে—সব এক নজরে দেখুন।</p>
+          <span class="feature-pill">প্রেসক্রিপশন স্ক্যানার</span>
+          <h3>কাগজের প্রেসক্রিপশনকে PDF</h3>
+          <p>ক্যামেরা বা গ্যালারি থেকে মাল্টি-পেজ স্ক্যান করুন, পেজ সাজান এবং লোকাল ফোল্ডারে PDF হিসেবে সংরক্ষণ করুন।</p>
         </div>
         <div class="feature-card">
-          <span class="feature-pill">বাংলা ভাষা</span>
-          <h3>পুরো অ্যাপ বাংলা</h3>
-          <p>সহজ বাংলা ইন্টারফেস এবং লোকালাইজড তথ্য—সবকিছু আপনার ভাষায়।</p>
+          <span class="feature-pill">অন-ডিভাইস AI</span>
+          <h3>হেলথ স্ক্যান, সম্পূর্ণ অফলাইন</h3>
+          <p>ত্বকের ক্ষত স্ক্রিনিং (ছবি) এবং হার্ট রিস্ক অ্যাসেসমেন্ট (ক্লিনিক্যাল ইনপুট) ফোনেই লোকালি চলে—কোনো ডেটা সার্ভারে যায় না।</p>
         </div>
         <div class="feature-card">
-          <span class="feature-pill">প্রাইভেসি ফার্স্ট</span>
-          <h3>ডেটা থাকে ডিভাইসে</h3>
-          <p>কোনো অনলাইন ট্র্যাকিং নেই, আপনার ডেটা সম্পূর্ণ লোকাল।</p>
+          <span class="feature-pill">প্রাইভেসি ও ভাষা</span>
+          <h3>লোকাল ডেটা, বহু ভাষা</h3>
+          <p>ইংরেজি, বাংলা, স্প্যানিশ, ফ্রেঞ্চ, হিন্দি ও রাশিয়ান সাপোর্ট। কোনো সাইন-আপ নেই, এক ট্যাপে সব ডেটা মুছে ফেলার সুবিধা।</p>
         </div>
       </div>
     </div>
@@ -449,9 +457,9 @@
 
   <section id="screens" class="section">
     <div class="container">
-      <h2 class="section-title">স্ক্রিনশট গ্যালারি</h2>
+      <h2 class="section-title">অ্যাপের এক ঝলক</h2>
       <p class="section-subtitle">
-        স্বাস্থ্য ট্র্যাকের ইন্টারফেসকে তৈরি করা হয়েছে পরিষ্কার ও সুন্দরভাবে, যেন ব্যবহার করা সহজ হয়।
+        পরিষ্কার ইন্টারফেসে রিমাইন্ডার, রিপোর্ট, ক্যালেন্ডার, প্রেসক্রিপশন এবং হেলথ স্ক্যান—সবকিছু সহজে ব্যবহার করুন।
       </p>
       <div class="screenshots">
         <div class="shot">
@@ -466,6 +474,18 @@
           <img src="screenshots/calender.png" alt="ক্যালেন্ডার ভিউ" />
           <div class="caption">ক্যালেন্ডার ভিউ</div>
         </div>
+        <div class="shot">
+          <img src="screenshots/completion_report.png" alt="অ্যাডহেরেন্স রিপোর্ট" />
+          <div class="caption">অ্যাডহেরেন্স রিপোর্ট</div>
+        </div>
+        <div class="shot">
+          <img src="screenshots/prescription_folderwise.png" alt="প্রেসক্রিপশন অর্গানাইজার" />
+          <div class="caption">প্রেসক্রিপশন অর্গানাইজার</div>
+        </div>
+        <div class="shot">
+          <img src="screenshots/Ai_health_check.png" alt="AI হেলথ স্ক্যান" />
+          <div class="caption">AI হেলথ স্ক্যান</div>
+        </div>
       </div>
     </div>
   </section>
@@ -474,22 +494,99 @@
     <div class="container">
       <div class="cta">
         <div>
-          <h2>বেটা ভার্সন ডাউনলোড করুন</h2>
+          <h2>আপনার স্বাস্থ্য রুটিন সহজ করুন</h2>
           <p>
-            অ্যাপটি এখন বেটা পর্যায়ে আছে। নিচের লিঙ্ক থেকে APK ফাইল ডাউনলোড করুন এবং আপনার Android ডিভাইসে ইনস্টল করুন।
+            স্বাস্থ্য ট্র্যাক এখন Google Play Store-এ পাওয়া যাচ্ছে। ওষুধ রিমাইন্ডার, রিপোর্ট, প্রেসক্রিপশন PDF এবং অন-ডিভাইস AI হেলথ স্ক্যান—সবকিছু এক জায়গায়।
           </p>
         </div>
         <div>
-          <a class="btn" href="apk/Sastho Track.apk" download>
-            APK ডাউনলোড করুন
-          </a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.bornomalasoft.sasthotrack&amp;pli=1" target="_blank" rel="noopener">Google Play-তে নিন</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy-policy" class="section">
+    <div class="container">
+      <h2 class="section-title">প্রাইভেসি পলিসি</h2>
+      <p class="section-subtitle">
+        কার্যকর তারিখ: ১৬ ডিসেম্বর, ২০২৬। Sastho Track আপনার ব্যক্তিগত স্বাস্থ্য তথ্যের গোপনীয়তাকে সর্বোচ্চ গুরুত্ব দেয়।
+      </p>
+      <div class="policy-stack">
+        <div class="policy-card">
+          <h3>লোকাল-ফার্স্ট ডেটা সংরক্ষণ</h3>
+          <p>আপনার ওষুধের তালিকা, রিমাইন্ডার ইতিহাস, অ্যাডহেরেন্স রিপোর্ট, প্রেসক্রিপশন PDF এবং অ্যাপ সেটিংস আপনার ডিভাইসেই লোকালি সংরক্ষিত থাকে। আমাদের কোনো অ্যাকাউন্ট সাইন-আপ নেই এবং আমরা ব্যক্তিগত তথ্য সংগ্রহ করি না।</p>
+        </div>
+        <div class="policy-card">
+          <h3>ক্যামেরা, ছবি ও AI স্ক্যান</h3>
+          <p>প্রেসক্রিপশন স্ক্যান করতে অ্যাপ ক্যামেরা বা গ্যালারি ব্যবহারের অনুমতি চাইতে পারে। AI হেলথ স্ক্যান (ত্বকের ক্ষত স্ক্রিনিং ও হার্ট রিস্ক অ্যাসেসমেন্ট) সম্পূর্ণভাবে আপনার ফোনে অন-ডিভাইসে চলে; আপনার ছবি বা স্বাস্থ্য ইনপুট কোনো বাহ্যিক সার্ভারে আপলোড করা হয় না।</p>
+        </div>
+        <div class="policy-card">
+          <h3>পারমিশন ও তথ্য ব্যবহার</h3>
+          <ul>
+            <li>নির্ধারিত সময়ে রিমাইন্ডার নোটিফিকেশন দেখাতে নোটিফিকেশন/অ্যালার্ম পারমিশন।</li>
+            <li>প্রেসক্রিপশন স্ক্যান ও সংরক্ষণের জন্য ক্যামেরা/মিডিয়া অ্যাক্সেস (শুধু আপনার অনুমতিতে)।</li>
+            <li>অ্যাপের মূল ফিচার চালাতে লোকাল স্টোরেজ ব্যবহার।</li>
+          </ul>
+        </div>
+        <div class="policy-card">
+          <h3>ডেটা মুছে ফেলা ও নিরাপত্তা</h3>
+          <p>আপনি সেটিংস থেকে এক ট্যাপে “Clear All Data” ব্যবহার করে সব লোকাল ডেটা মুছে ফেলতে পারেন। অ্যাপ আনইনস্টল করলেও ডিভাইসে থাকা লোকাল ডেটা সরতে পারে (ডিভাইস ব্যাকআপ সেটিংসের ওপর নির্ভরশীল)। আমরা ব্যক্তিগত তথ্য বিক্রি বা বিজ্ঞাপনের জন্য শেয়ার করি না।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="terms" class="section">
+    <div class="container">
+      <h2 class="section-title">টার্মস ও মেডিকেল ডিসক্লেইমার</h2>
+      <p class="section-subtitle">
+        Sastho Track ব্যবহারের আগে এই শর্তগুলো পড়ুন। অ্যাপটি ব্যবহারের মাধ্যমে আপনি নিচের শর্তে সম্মত হচ্ছেন।
+      </p>
+      <div class="policy-stack">
+        <div class="policy-card">
+          <h3>ব্যবহারের উদ্দেশ্য</h3>
+          <p>Sastho Track ব্যক্তিগত ওষুধ ট্র্যাকিং, রিমাইন্ডার, প্রেসক্রিপশন সংগঠন এবং প্রাথমিক তথ্যভিত্তিক অন-ডিভাইস স্ক্রিনিংয়ের জন্য প্রদান করা হয়েছে। এটি কেবল বৈধ ব্যক্তিগত ব্যবহারের জন্য।</p>
+        </div>
+        <div class="policy-card">
+          <h3>মেডিকেল ডিসক্লেইমার</h3>
+          <p>Sastho Track কোনো চিকিৎসা পরামর্শ, রোগ নির্ণয় বা চিকিৎসা প্রদান করে না। AI হেলথ স্ক্যান ফিচারগুলো শুধুমাত্র প্রাথমিক তথ্যের জন্য এবং পেশাদার চিকিৎসকের পরামর্শ, নির্ণয় বা চিকিৎসার বিকল্প নয়। যেকোনো স্বাস্থ্য সমস্যা বা ওষুধ পরিবর্তনের আগে অবশ্যই যোগ্য চিকিৎসকের সঙ্গে পরামর্শ করুন।</p>
+        </div>
+        <div class="policy-card">
+          <h3>ব্যবহারকারীর দায়িত্ব ও সীমাবদ্ধতা</h3>
+          <p>ওষুধের নাম, ডোজ, সময় এবং শিডিউল সঠিকভাবে যাচাই করা আপনার দায়িত্ব। ডিভাইস সেটিংস, নোটিফিকেশন পারমিশন বা সিস্টেম সীমাবদ্ধতার কারণে রিমাইন্ডার মিস হতে পারে। আইনে অনুমোদিত সীমা পর্যন্ত, মিসড রিমাইন্ডার, ভুল ইনপুট বা ডিভাইসজনিত সমস্যার জন্য ডেভেলপার দায়ী নয়।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title">যোগাযোগ</h2>
+      <p class="section-subtitle">
+        অ্যাপ সাপোর্ট, প্রাইভেসি সংক্রান্ত প্রশ্ন, Play Console তথ্য বা সাধারণ মতামতের জন্য এই যোগাযোগ ব্যবহার করুন।
+      </p>
+      <div class="policy-stack">
+        <div class="policy-card">
+          <h3>ডেভেলপার যোগাযোগ</h3>
+          <p>Email: sourav.iit.nstu@gmail.com</p>
+          <p>Phone: +8801307043426</p>
+        </div>
+        <div class="policy-card">
+          <h3>সাপোর্টের পরিসর</h3>
+          <p>আমরা অ্যাপ সাপোর্ট অনুরোধ, প্রাইভেসি উদ্বেগ, বাগ রিপোর্ট এবং Play Console-সংক্রান্ত যোগাযোগ পর্যালোচনা করি। এই যোগাযোগ তথ্য জরুরি চিকিৎসা সহায়তার জন্য নয়।</p>
         </div>
       </div>
     </div>
   </section>
 
   <footer class="footer">
-    © ২০২5 স্বাস্থ্য ট্র্যাক — আপনার সুস্থতার নির্ভরযোগ্য সঙ্গী
+    <div>© ২০২৬ স্বাস্থ্য ট্র্যাক — আপনার সুস্থতার নির্ভরযোগ্য সঙ্গী</div>
+    <div class="footer-links">
+      <a href="#privacy-policy">প্রাইভেসি পলিসি</a>
+      <a href="#terms">টার্মস ও মেডিকেল ডিসক্লেইমার</a>
+      <a href="#contact">যোগাযোগ</a>
+    </div>
   </footer>
 </body>
 </html>
